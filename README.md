@@ -56,6 +56,21 @@ ln -s ~/dotfiles/tmux/.tmux.conf ~/.tmux.conf
 
 install [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm)
 
+### Rex
+
+Key bindings (`init.lua`) and the `iterm-mine` colour theme
+
+```bash
+ln -s ~/dotfiles/rex ~/.config/rex
+rex config check && rex config reload
+```
+
+These are not stored in files, set them in Rex's Settings window:
+
+- Theme: Whitby Bay (`whitby-bay`) for dark mode, Merino Light (`merino-light`) for light mode
+- Font: Hack Nerd Font Mono, size 15
+- Startup command: `/usr/bin/env REX_NO_TMUX=1 /bin/zsh -l`
+
 ### nvim
 Further setup instructions [here](https://github.com/LunarVim/Neovim-from-scratch)
 

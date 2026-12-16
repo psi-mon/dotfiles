@@ -30,7 +30,7 @@ end
 function M.generate_debug_profile()
   -- Get current file type
   local buf = vim.api.nvim_get_current_buf()
-  local ft = vim.api.nvim_buf_get_option(buf, "filetype")
+  local ft = vim.bo[buf].filetype
 
   if ft == "python" then
     -- Get Python path
@@ -38,7 +38,7 @@ function M.generate_debug_profile()
     local debugProfile = string.format(vimspector_python, python3)
 
     -- Generate debug profile in a new window
-    vim.api.nvim_exec("vsp", true)
+    vim.cmd.vsplit()
     local win = vim.api.nvim_get_current_win()
     local bufNew = vim.api.nvim_create_buf(true, false)
     vim.api.nvim_buf_set_name(bufNew, ".vimspector.json")
@@ -65,7 +65,6 @@ function M.toggle_human_mode()
 end
 
 function M.setup()
-  vim.cmd [[packadd! vimspector]] -- Load vimspector
   debuggers() -- Configure debuggers
 end
 

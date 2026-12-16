@@ -1,24 +1,7 @@
+-- Entry point. Options and keymaps load first (mapleader must be set
+-- before lazy.nvim), then lazy.nvim installs and loads all plugins
+-- from lua/user/plugins/*.lua.
 require "user.options"
 require "user.keymaps"
-require "user.plugins"
-require "user.colorscheme"
-require "user.cmp"
-require "user.lsp"
-require "user.telescope"
-require "user.treesitter"
-require "user.autopairs"
-require "user.comment"
-require "user.gitsigns"
-require("nvim-tree").setup({
-  on_attach = on_attach,
-})
-require "user.bufferline"
-require "user.lualine"
-require "user.toggleterm"
-require "user.project"
-require "user.impatient"
-require "user.indentline"
-require "user.alpha"
-require "user.whichkey"
 require "user.autocommands"
-require "user.easymotion"
+require "user.lazy"

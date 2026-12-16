@@ -1,31 +1,15 @@
-local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-if not status_ok then
-  return
-end
-
-configs.setup {
-ensure_installed = { "lua", "rust", "typescript","latex" }, -- one of "all" or a list of languages (https://github.com/nvim-treesitter/nvim-treesitter#supported-languages)
-  sync_install = false, -- install languages synchronously (only applied to `ensure_installed`)
-  ignore_install = { "" }, -- List of parsers to ignore installing
-  autopairs = {
-    enable = true,
+-- tree-sitter-manager.nvim: installs parsers + queries into
+-- stdpath("data")/site and turns on treesitter highlighting.
+-- Needs: tree-sitter CLI (brew "tree-sitter-cli"), git, a C compiler.
+-- Commands: :TSManager (UI), :TSInstall, :TSUpdate, :TSUninstall
+require("tree-sitter-manager").setup {
+  ensure_installed = {
+    "rust", "typescript", "tsx", "javascript", "python", "json",
+    "bash", "latex",
   },
-  rainbow = {
-    enable = true,
-    -- disable = { "jsx", "cpp" }, list of languages you want to disable the plugin for
-    extended_mode = true, -- Also highlight non-bracket delimiters like html tags, boolean or table: lang -> boolean
-    max_file_lines = nil, -- Do not enable for files with more than n lines, int
-    -- colors = {}, -- table of hex strings
-    -- termcolors = {} -- table of colour name strings
-  },
-  highlight = {
-    enable = true, -- false will disable the whole extension
-    disable = { "" }, -- list of language that will be disabled
-    additional_vim_regex_highlighting = true,
-  },
-  indent = { enable = true, disable = { "yaml" } },
-  context_commentstring = {
-    enable = true,
-    enable_autocmd = false,
-  },
+  -- install a parser automatically the first time a filetype is opened
+  auto_install = true,
+  -- these ship with Neovim itself, don't build them again
+  noauto_install = { "c", "lua", "markdown", "markdown_inline", "query", "vim", "vimdoc" },
+  highlight = true,
 }

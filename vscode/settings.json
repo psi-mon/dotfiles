@@ -144,5 +144,7 @@
   ],
   "workbench.colorTheme": "Dracula Theme",
   "explorer.confirmDelete": false,
-  "editor.fontSize": 16
+  "editor.fontSize": 16,
+  "git.ignoreMissingGitWarning": true,
+  "window.autoDetectColorScheme": false
 }

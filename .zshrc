@@ -114,8 +114,13 @@ ZSH_THEME="half-life"
 # or set a custom format using the strftime function format specifications,
 # see 'man strftime' for details.
 # HIST_STAMPS="mm/dd/yyyy"
-#tmux options
-ZSH_TMUX_AUTOSTART=true
+
+# tmux in Ghostty, plain zsh in Rex
+if [[ -n $REX_NO_TMUX || -n $REX_BLOCK ]]; then
+  ZSH_TMUX_AUTOSTART=false
+else
+  ZSH_TMUX_AUTOSTART=true
+fi
 
 # Would you like to use another custom folder than $ZSH/custom?
 # ZSH_CUSTOM=/path/to/new-custom-folder
